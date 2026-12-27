@@ -64,9 +64,7 @@ letters = 'ABCDEF'
 result = 0
 for perm in permutations(letters):
     pos_a, pos_b, pos_c, pos_d, pos_f = [perm.find(char) for char in 'ABCDF']
-    if pos_a > pos_c or pos_b > pos_d or pos_f > pos_c or pos_f > pos_d:
-        continue
-    result += 1
+    result += pos_a < pos_c and pos_b < pos_d and pos_f < pos_c and pos_f < pos_d
 print(result)
 ```
 

@@ -68,10 +68,16 @@ As before `∨⌿'AEIOU'∘.=⍵` generates an array of vowel occurrences. Call 
 
 {⍵=0:⍬ ⋄ ({⍵,+/¯2↑⍵}⍣(⍵-1)),1}  ⍝ 2014.3
 
-{(⊢≡⌽)⍵/⍨⍵∊⎕A,⎕UCS 96+⍳26}  ⍝ 2014.5
+⍝ 2014.5
+{(⊢≡⌽)⍵/⍨⍵∊⎕A,⎕UCS 96+⍳26}  ⍝ My first approach, not the cleanest
+{(⊢≡⌽)⎕A∩⍨1⎕C⍵}  ⍝ Better
+
+⍝ 2014.7
+∧÷⊢
+⊣÷∨
 
 ⍝ 2014.8
-{⍵=|+/¯9 ¯11○⍺}  ⍝ Interpret the left argument as a complex number.
+{⍵=|+/¯9 ¯11○⍺}  ⍝ Fun: interpret the left argument as a complex number.
 {(⍵×⍵)=+.×⍨⍺}  ⍝ Straightforward
 {0.5*⍨+.×⍨⍺-⍵}  ⍝ Also straightforward
 
@@ -86,6 +92,9 @@ As before `∨⌿'AEIOU'∘.=⍵` generates an array of vowel occurrences. Call 
 (≡⍥{t[⍋t←s/⍨(s←1⎕C⍵)∊⎕A]})
 ≡⍥{t[⍋t←⎕A∩⍨1⎕C⍵]}
 ≡⍥{⊂⍤⍋⍛⌷⎕A∩⍨1⎕C⍵}  ⍝ Works on my machine (TM) but not in https://apl.quest
+
+⍝ 2015.3
+{⍵≡0: ,⊂0 1 ⋄ s[⍋÷/¨s←∪(⊢÷∨/)¨1↓⊃,/{⍵,⍨¨0,⍳⍵}¨0,⍳⍵]}
 
 {0.5*⍨(×/⍴⍵)÷⍨+/(×⍨⊢-+/÷≢),⍵}  ⍝ 2015.5
 
@@ -131,9 +140,17 @@ As before `∨⌿'AEIOU'∘.=⍵` generates an array of vowel occurrences. Call 
 
 ∧/∊∘'ATCG'  ⍝ 2017.5
 
+⍝ 2017.6
+{⍺>≢⍵: 0⍴⊂⍺⍴' ' ⋄ ⍺,/⍵}
+{⍺>≢⍵: 0⍴⊂⍺↑⍵ ⋄ ⍺,/⍵}
+
 +/'ACGT'∘.=⊢ ⍝ 2017.7
 
-{2>≢⍵: (≢⍵)⍴0 ⋄ 0,⍨2=/⍵}  ⍝ 2017.9
+<\  ⍝ 2017.8
+
+⍝ 2017.9
+{2>≢⍵: (≢⍵)⍴0 ⋄ 0,⍨2=/⍵}  ⍝ Need to special-case lengths 0 and 1
+{1↓w=¯1⌽w←⍵,0}
 
 {(s,s)⍴⍵↑⍨*⍨s←⌈0.5*⍨≢⍵}  ⍝ 2017.10
 ```
@@ -169,6 +186,11 @@ As before `∨⌿'AEIOU'∘.=⍵` generates an array of vowel occurrences. Call 
 
 {'FDCBA'[0 65 70 80 90⍸⍵]}  ⍝ 2019.2
 
+⍝ 2019.3
+⍝ Makes use of the idiom {10÷⍨⌊0.5+10×⍵} to round ⍵ to 1 decimal place.
+{l←≢⍵ ⋄ {⍺ v (10÷⍨⌊0.5+10×100×l÷⍨v←1-⍨≢⍵)}⌸'ABCDF',⍵}
+{l←≢⍵ ⋄ {⍺ v (10÷⍨⌊0.5+1000×l÷⍨v←1-⍨≢⍵)}⌸'ABCDF',⍵}  ⍝ Coalesce the 10 and 1000 from above.
+
 {m/⍨(∧/0∘<∧9∘>)¨m←(⊂⍵)+,(2 1)(1 2)∘.×∘.,⍨¯1 1}  ⍝ 2019.4. Knight's moves. Good use of outer product
 
 f←(≢∘∪≠≢)¨⊆  ⍝ 2019.5 Nest is cool. If the input is a simple scalar or already nested, does nothing. Otherwise, boxes the result into a scalar 1-item array.
@@ -177,7 +199,9 @@ f←(≢∘∪≠≢)¨⊆  ⍝ 2019.5 Nest is cool. If the input is a simple sc
 {⊢/¨⍸⍵∘.∊'1' '2ABC' '3DEF' '4GHI' '5JKL' '6MNO' '7PQRS' '8TUV' '9WXYZ'}
 {lut←(¯1+⍳10),(1+⍳8)/⍨4 3 4,⍨5⍴3 ⋄ lut[(⎕D,⎕A)⍳⍵]}  ⍝ As fast as can be, because we're just using a lookup table.
 
-{+/|2-/(⊢,⊃)(+/¯9 ¯11∘○)¨⍵}  ⍝ 2019.8. Using complex numbers to model distances. Nice use of trains too - ⊢,⊃ appends to an array its first element. 
+{+/|2-/(⊢,⊃)(+/¯9 ¯11∘○)¨⍵}  ⍝ 2019.8. Using complex numbers to model distances. Nice use of trains too - ⊢,⊃ appends to an array its first element.
+
+{(a b)←↓⍉↑⍵ ⋄ 0.5×|-/a∘(+.×)¨(1 ¯1⌽¨⊂b)}  ⍝ 2019.9
 ```
 
 ### 2018.10

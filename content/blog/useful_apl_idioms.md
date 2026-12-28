@@ -16,6 +16,57 @@ Was OFF -trains=box
 +
 ```
 
+To display detailed information about outputs (text indicators for array type - numeric vs character, dimensionality etc.):
+
+```apl
+      ]box ON -style=max
+┌→─────────────────┐
+│Was OFF -style=min│
+└──────────────────┘
+      '12' '34'
+┌→──────────┐
+│ ┌→─┐ ┌→─┐ │
+│ │12│ │34│ │
+│ └──┘ └──┘ │
+└∊──────────┘
+      ,¨ 12 34
+┌→──────────┐
+│ ┌→─┐ ┌→─┐ │
+│ │12│ │34│ │
+│ └~─┘ └~─┘ │
+└∊──────────┘
+      12 34
+┌→────┐
+│12 34│
+└~────┘
+```
+
+Alternately, you can turn on APL array notation:
+
+```apl
+      ]aplan.output on
+'Was OFF'
+      '12' '34'
+(
+ '12'
+ '34'
+)
+      ,¨ 12 34
+(
+ (12⋄)
+ (34⋄)
+)
+      12 34
+12 34
+```
+
+You can look through inputs you've made and outputs you've received:
+
+```apl
+      ⎕SE.Input
+      ⎕SE.Log
+```
+
 An optimized expression will be colored differently. Examples: `⊃⌽` or `⊢/` or `+/∧\`. I use the Nord theme, and they're colored orange.
 
 Exit RIDE
@@ -355,6 +406,11 @@ Generate a random float between 0 and 1.
 Set the random seed.
 ```apl
 ⎕RL
+```
+
+Check if a square table is an "X" matrix i.e. the only non-zero elements are on the diagonals.
+```apl
+{(0≠⍵)≡(⌽∨⊢)s s⍴1,(s←≢⍵)⍴0}  ⍝ Form an identity matrix of order equal to the input's order, or it with itself and check if 0≠⍵ equals that.
 ```
 
 Pascal's triangle.

@@ -6,9 +6,9 @@
 
   {# Set the meta_title variable #}
   {% if page.title %}
-    {% set meta_title = page.title ~ "|" ~ config.title %}
+    {% set meta_title = page.title ~ " | " ~ config.title %}
   {% elif section.title %}
-    {% set meta_title = section.title ~ "|" ~ config.title %}
+    {% set meta_title = section.title ~ " | " ~ config.title %}
   {% else %}
     {% set meta_title = config.title %}
   {% endif %}

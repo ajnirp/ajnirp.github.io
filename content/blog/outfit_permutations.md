@@ -81,10 +81,20 @@ Running this we get {{ katex(body="96") }}, as expected!
 
 ## A cleaner approach
 
-I discussed this problem with a friend and they solved it as I did, via case-by-case analysis. Wondering whether a direct solution existed, they fed the problem to Gemini and got back this very elegant solution: {{ katex(body="2 \times 2 \times 4 \times 6 = 96") }}. The idea is to start with the most constrained items first, the shoes, and then handle the pants, the socks and the shirt. There are {{ katex(body="2") }} ways to permute the shoes, and only {{ katex(body="1") }} way to place the pants. So we're at {{ katex(body="2 \times 1 = 2") }} so far.
+I discussed this problem with a friend and they solved it as I did, via case-by-case analysis. Wondering whether a direct solution existed, they fed the problem to Gemini and got back this very elegant solution: {{ katex(body="1 \times 2 \times 2 \times 4 \times 6 = 96") }}.
 
-Now for the socks. Let's use {{ katex(body="H_L") }} to denote the left shoe, and {{ katex(body="S_L") }} to denote the left sock. For the right shoe and sock, we use the subscript {{ katex(body="R") }}. For the pants, we say {{ katex(body="P") }}.
+First, some terminology. Let's use {{ katex(body="H_L") }} to denote the left shoe, and {{ katex(body="S_L") }} to denote the left sock. For the right shoe and sock, we use the subscript {{ katex(body="R") }}. For the pants, we say {{ katex(body="P") }}.
 
-The clever idea now is to **first count the number of ways to place the sock that matches the shoe that was worn first**. For example, if it was (without loss of generality) the left shoe, we count the number of ways to place the left sock. It's {{ katex(body="2") }}, because the left sock either goes before the pants or between the pants and the left shoe. Now, for the _other_ sock, there are {{ katex(body="4") }} possible locations. Either we had {{ katex(body="P S_L H_L H_R") }} or we had {{ katex(body="S_L P H_L H_R") }}. In either case, there are three items before the second shoe, and so there are {{ katex(body="4") }} slots to place the second shoe. This is worth emphasizing: the number of slots for the second sock do not depend on where the first sock was placed!
+The idea is to place the pants, and then place the most constraining items (the shoes), and then handle the socks and the shirt.
 
-Moving on: we're at {{ katex(body="2 \times 1 \times 2 \times 4 = 16") }} so far. Finally, we have {{ katex(body="6") }} slots for our shirt, and so we get {{ katex(body="16 \times 6 = 96") }}, as before.
+First, there's {{ katex(body="1") }} slot for the pants. Then there are {{ katex(body="2! = 2") }} ways to place the shoes. So we're at {{ katex(body="1 \times 2") }} ways so far.
+
+Now for the socks. The clever idea now is to **first place the sock that matches the first shoe**. Without loss of generality, say that after we placed the pants {{ katex(body="P") }}, the _left_ shoe {{ katex(body="H_L") }} was worn first, so we have {{ katex(body="P H_L H_R") }}. Now we count the number of ways to place the _left_ sock. It's {{ katex(body="2") }}, because the left sock {{ katex(body="S_L") }} either goes before the pants ({{ katex(body="S_L P H_L H_R") }}) or between the pants and the left shoe ({{ katex(body="P S_L H_L H_R") }}). And so we're now at {{ katex(body="1 \times 2 \times 2") }} ways.
+
+Now, for the _other_ sock (in this case, the _right_ sock), there are {{ katex(body="4") }} possible locations. Either we had {{ katex(body="P S_L H_L H_R") }} or we had {{ katex(body="S_L P H_L H_R") }}. In both cases there are {{ katex(body="4") }} slots to place the second (right) sock. Any slot to the left of {{ katex(body="H_R") }} will do. The same logic can be applied if the right shoe {{ katex(body="H_R") }} was worn first. In that case, we'd either have {{ katex(body="P S_R H_R H_L") }} or {{ katex(body="S_R P H_R H_L") }}, and in both cases there would be {{ katex(body="4") }} slots for the left sock {{ katex(body="S_L") }}.
+
+Whichever shoe was worn first, there will be three items preceding the second shoe, and so there will be {{ katex(body="4") }} slots to place the second sock. This is a beautiful idea: **the number of slots for the second sock do not depend on where the first shoe and first sock were placed**!
+
+We're at {{ katex(body="1 \times 2 \times 2 \times 4 = 16") }} so far.
+
+Finally, we have {{ katex(body="6") }} slots for our shirt, and so we get {{ katex(body="16 \times 6 = 96") }}, as before.

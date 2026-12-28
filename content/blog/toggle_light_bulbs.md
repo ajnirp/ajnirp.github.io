@@ -73,3 +73,12 @@ And now let's run it on an example input `10 30 20 10`. We expect the result to 
 │20 30│
 └~────┘
 ```
+
+It works for scalars as well:
+
+```apl
+      ⊂⍤⍋⍛⌷∊⍴/{⍺,⍨2|≢⍵}⌸, 42
+┌→─┐
+│42│
+└~─┘
+```

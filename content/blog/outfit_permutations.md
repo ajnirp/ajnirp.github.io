@@ -33,7 +33,7 @@ Adding these up, we get {{ katex(body="12 + 4 = 16") }}. And these {{ katex(body
 
 ## Programmatic verification
 
-To double-check our answer, we can brute-force a solution to the puzzle:
+To double-check our answer, we can brute-force a solution to the puzzle. Here's some Python code to do so.
 
 ```python
 # Returns a list of all permutations of a string.
@@ -77,11 +77,41 @@ for perm in permutations(letters):
 print(result)
 ```
 
-Running this we get {{ katex(body="96") }}, as expected!
+Running this we get {{ katex(body="96") }}, as expected.
+
+To be more efficient with our search, we can use backtracking. Prolog is a natural choice here, because it has backtracking built in:
+
+```prolog
+:- use_module(library(clpfd)).
+
+valid_outfit(Vars) :-
+    Vars = [Shirt, Pants, LeftSock, RightSock, LeftShoe, RightShoe],
+    Vars ins 1..6,
+    all_distinct(Vars),
+    Pants #< LeftShoe,
+    Pants #< RightShoe,
+    LeftSock #< LeftShoe,
+    RightSock #< RightShoe,
+    label(Vars).
+
+count_solutions(Count) :-
+    aggregate_all(count, valid_outfit(_), Count).
+```
+
+(The `clpfd` library gives us the useful predicates [`ins/2`](https://www.swi-prolog.org/pldoc/doc_for?object=(ins)/2), [`all_distinct/1`](https://www.swi-prolog.org/pldoc/doc_for?object=all_distinct/1) and [label/1](https://www.swi-prolog.org/search?for=label%2F1).)
+
+I saved this to a script and opened it in SWI-Prolog, and ran
+
+```prolog
+?- count_solutions(N).
+N = 96
+```
+
+...and got back 96, as expected.
 
 ## A cleaner approach
 
-I discussed this problem with a friend and they solved it as I did, via case-by-case analysis. Wondering whether a direct solution existed, they fed the problem to Gemini and got back this very elegant solution: {{ katex(body="1 \times 2 \times 2 \times 4 \times 6 = 96") }}.
+I discussed this problem with a friend and they solved it as I did, via case-by-case analysis. Wondering whether a direct solution existed, they fed the problem to Gemini and got back this elegant solution: {{ katex(body="1 \times 2 \times 2 \times 4 \times 6 = 96") }}.
 
 First, some terminology. Let's use {{ katex(body="H_L") }} to denote the left shoe, and {{ katex(body="S_L") }} to denote the left sock. For the right shoe and sock, we use the subscript {{ katex(body="R") }}. For the pants, we say {{ katex(body="P") }}.
 
@@ -98,3 +128,34 @@ Whichever shoe was worn first, there will be three items preceding the second sh
 We're at {{ katex(body="1 \times 2 \times 2 \times 4 = 16") }} so far.
 
 Finally, we have {{ katex(body="6") }} slots for our shirt, and so we get {{ katex(body="16 \times 6 = 96") }}, as before.
+
+## Adding another constraint
+
+At this point I wondered what the answer would be if we added another constraint. What if Tom prefers to wear his left sock before his right sock? The other constraints remain unchanged.
+
+I came up with a solution using case-by-case analysis, as before. First place {{ katex(body="S_L") }} and then {{ katex(body="S_R") }}. There's only one way to do so. Now place {{ katex(body="H_L") }}, {{ katex(body="H_R") }} and {{ katex(body="P") }}, in that order. We have two choices for  where to place {{ katex(body="H_L") }}:
+
+* {{ katex(body="S_L H_L S_R") }}, which forces {{ katex(body="H_R") }} to be at the very end, giving us {{ katex(body="S_L H_L S_R H_R") }}. This leaves {{ katex(body="2") }} slots for {{ katex(body="P") }}.
+* {{ katex(body="S_L S_R H_L") }}. There are now {{ katex(body="2") }} slots for {{ katex(body="H_R") }} (right before {{ katex(body="H_L") }}, or right after it), and once it's placed, there are {{ katex(body="3") }} slots for {{ katex(body="P") }}: right after the two socks, or between the two socks, or before the two socks. So this case yields {{ katex(body="2 \times 3 = 6") }} orders.
+
+Adding in the shirt, we have a total of {{ katex(body="1 \times (2 + 6) \times 6 = 48") }} ways. We can verify this by adding two new predicates to our earlier Prolog program:
+
+```prolog
+% ...older code unchanged... %
+
+valid_outfit2(Vars) :-
+    Vars = [Shirt, Pants, LeftSock, RightSock, LeftShoe, RightShoe],
+    valid_outfit(Vars),     % The old rules must hold...
+    LeftSock #< RightSock,  % ...and the left sock must go first.
+    label(Vars).
+
+count_solutions2(Count) :-
+    aggregate_all(count, valid_outfit2(_), Count).
+```
+
+Running it, we get:
+
+```prolog
+?- count_solutions2(N).
+N = 48
+```

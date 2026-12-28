@@ -39,19 +39,17 @@ Replicate along the rows of this `k` by `2` table. The left column is boolean, s
 ⍴/ {{⍺,⍨2|≢⍵}⌸,⍵}
 ```
 
-Enlist (`∊`) and then sort (`⊂⍤⍋⍛⌷`), and we're done. Shout-out to [APLCart](https://aplcart.info/) for providing this idiom.
+Enlist (`∊`) and then sort (using the idiom `⊂⍤⍋⍛⌷`), and we're done. Shout-out to [APLCart](https://aplcart.info/) for providing the sort idiom. The idea is to enclose the grade (`⊂⍤⍋`) and then use that as indices into the original array (`(⊂⍤⍋))⍵)⌷⍵`, or just `(⊂⍤⍋)⍵`).
 
 ```apl
-onBulbs←{⊂⍤⍋⍛⌷ ∊ ⍴/ {⍺,⍨2|≢⍵}⌸,⍵}
+{⊂⍤⍋⍛⌷ ∊ ⍴/ {⍺,⍨2|≢⍵}⌸,⍵}
 ```
 
 And now let's run it on an example input `10 30 20 10`. We expect the result to be `20 30`, because `10` was toggled twice.
 
 ```apl
       ]box on -style=max
-┌→────────────────┐
-│Was ON -style=min│
-└─────────────────┘
+Was OFF
       {⍺,⍨2|≢⍵}⌸, 10 30 20 10
 ┌→───┐
 ↓0 10│
@@ -82,3 +80,20 @@ It works for scalars as well:
 │42│
 └~─┘
 ```
+
+We can also shave off a character by observing that we could perform the replication inside the function operand of `⌸`:
+
+```apl
+{⊂⍤⍋⍛⌷ ∊ {⊂⍺⍴⍨2|≢⍵}⌸⍵}
+```
+
+Note that we then need to perform an additional enclose `⊂` inside the operand so as to ensure we don't accidentally pad with the prototype `0`:
+
+```apl
+      ∊ {⍺⍴⍨1≡2|≢⍵}⌸ 10 30 20 10
+┌→──────┐
+│0 30 20│
+└~──────┘
+```
+
+Notice how the empty first array was padded with a `0`, which we don't want in our final result.

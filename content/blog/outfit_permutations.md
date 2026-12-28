@@ -98,7 +98,7 @@ count_solutions(Count) :-
     aggregate_all(count, valid_outfit(_), Count).
 ```
 
-(The `clpfd` library gives us the useful predicates [`ins/2`](https://www.swi-prolog.org/pldoc/doc_for?object=(ins)/2), [`all_distinct/1`](https://www.swi-prolog.org/pldoc/doc_for?object=all_distinct/1) and [label/1](https://www.swi-prolog.org/search?for=label%2F1).)
+(The `clpfd` library gives us the useful predicates [`ins/2`](https://www.swi-prolog.org/pldoc/doc_for?object=(ins)/2), [`all_distinct/1`](https://www.swi-prolog.org/pldoc/doc_for?object=all_distinct/1) and [`label/1`](https://www.swi-prolog.org/search?for=label%2F1).)
 
 I saved this to a script and opened it in SWI-Prolog, and ran
 

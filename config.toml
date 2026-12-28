@@ -1,3 +1,6 @@
+default_language = "en"
+title = "Loriculus"
+
 # The URL the site will be built for
 base_url = "https://loriculus.org"
 
@@ -22,6 +25,4 @@ theme = "gruvbox-light-medium"
 # Put all your custom variables here
 author = "Rohan Prinja"
 description = "loriculus.org"
-default_language = "en"
 katex_enable = true
-title = "Loriculus"

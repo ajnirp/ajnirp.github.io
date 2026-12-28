@@ -1,0 +1,75 @@
++++
+title = "Leetcode 3842: Toggle Light Bulbs"
+date = 2026-12-28
++++
+
+Let's solve an easy Leetcode question, [#3842](https://leetcode.com/problems/toggle-light-bulbs/). First, in Python:
+
+```python
+class Solution:
+    def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
+        on = set()
+        for bulb in bulbs:
+            if bulb in on:
+                on.remove(bulb)
+            else:
+                on.add(bulb)
+        return list(sorted(on))
+```
+
+And then in APL:
+
+```apl
+{⊂⍤⍋⍛⌷ ∊ ⍴/ {⍺,⍨2|≢⍵}⌸⍵}
+```
+
+Let's go through the APL solution step-by-step. The idea is to return a sorted array of elements with odd parity. Our function expects vectors or scalars as input.
+
+First, apply `,` so that we vectorize scalar inputs like `100`.
+
+Make a `k` by `2` table, where `k` is the number of unique elements. The unique elements are in the right column, and the parity of their frequency is in the left column.
+
+```apl
+{{⍺,⍨2|≢⍵}⌸,⍵}
+```
+
+Replicate along the rows of this `k` by `2` table. The left column is boolean, so we get an array of arrays. The rows with `0` in the left column yield empty arrays, and the rows with `1` in the right column yield vectors (1-element arrays).
+
+```apl
+⍴/ {{⍺,⍨2|≢⍵}⌸,⍵}
+```
+
+Enlist (`∊`) and then sort (`⊂⍤⍋⍛⌷`), and we're done. Shout-out to [APLCart](https://aplcart.info/) for providing this idiom.
+
+```apl
+onBulbs←{⊂⍤⍋⍛⌷ ∊ ⍴/ {⍺,⍨2|≢⍵}⌸,⍵}
+```
+
+And now let's run it on an example input `10 30 20 10`. We expect the result to be `20 30`, because `10` was toggled twice.
+
+```apl
+      ]box on -style=max
+┌→────────────────┐
+│Was ON -style=min│
+└─────────────────┘
+      {⍺,⍨2|≢⍵}⌸, 10 30 20 10
+┌→───┐
+↓0 10│
+│1 30│
+│1 20│
+└~───┘
+      ⍴/{⍺,⍨2|≢⍵}⌸, 10 30 20 10
+┌→──────────────┐
+│ ┌⊖┐ ┌→─┐ ┌→─┐ │
+│ │0│ │30│ │20│ │
+│ └~┘ └~─┘ └~─┘ │
+└∊──────────────┘
+      ∊⍴/{⍺,⍨2|≢⍵}⌸, 10 30 20 10
+┌→────┐
+│30 20│
+└~────┘
+      ⊂⍤⍋⍛⌷∊⍴/{⍺,⍨2|≢⍵}⌸, 10 30 20 10
+┌→────┐
+│20 30│
+└~────┘
+```

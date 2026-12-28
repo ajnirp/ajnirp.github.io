@@ -3,16 +3,29 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Loriculus</title>
+
+  {# Set the meta_title variable #}
+  {% if page.title %}
+    {% set meta_title = page.title ~ "|" ~ config.title %}
+  {% elif section.title %}
+    {% set meta_title = section.title ~ "|" ~ config.title %}
+  {% else %}
+    {% set meta_title = config.title %}
+  {% endif %}
+
+  <title>{{ meta_title }}</title>
+
   <meta name="description" content="Posts about software, math, and wildlife by Rohan Prinja.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="{{ config.extra.author }}">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
    <!-- Open Graph (Used by WhatsApp, iMessage, Slack, LinkedIn, Facebook) -->
-  <meta property="og:title" content="Loriculus" />
+  <meta property="og:title" content="{{ meta_title }}">
   <meta property="og:description" content="Posts about software, math, and wildlife by Rohan Prinja." />
   <meta property="og:image" content="https://loriculus.org/favicon.svg" />
+  <meta property="og:image:width" content="400" />
+  <meta property="og:image:height" content="400" />
   <meta property="og:url" content="https://loriculus.org" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Loriculus" />

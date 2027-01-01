@@ -1,6 +1,7 @@
 +++
 title = "Draw an X in APL"
 date = 2027-01-01
+draft = true
 +++
 
 ## Problem

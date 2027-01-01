@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  
+  
+    
+  
+
+  <title>How many ways can Tom get dressed? | Loriculus</title>
+
+  <meta name="description" content="Posts about software, math, and wildlife by Rohan Prinja.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Rohan Prinja">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+   <!-- Open Graph (Used by WhatsApp, iMessage, Slack, LinkedIn, Facebook) -->
+  <meta property="og:title" content="How many ways can Tom get dressed? | Loriculus">
+  <meta property="og:description" content="Posts about software, math, and wildlife by Rohan Prinja." />
+  <meta property="og:image" content="https://loriculus.org/favicon.png" />
+  <meta property="og:image:width" content="128" />
+  <meta property="og:image:height" content="128" />
+  <meta property="og:url" content="https://loriculus.org" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Loriculus" />
+  
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400" rel="stylesheet">
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/katex.min.js" integrity="sha384-K3vbOmF2BtaVai+Qk37uypf7VrgBubhQreNQe9aGsz9lB63dIFiQVlJbr92dw2Lx" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/contrib/mathtex-script-type.min.js" integrity="sha384-zWYbd0NBwgTsgIdFKVprSfTh1mbMPe5Hz1X3yY4Sd1h/K1cQoUe36OGwAGz/PcDy" crossorigin="anonymous"></script>
+      
+    
+  
+
+  <link rel="stylesheet" type="text/css" href="/main.css">
+</head>
+
+ <header id="header">
+  <div id="home"><a href="/">Home</a></div>
+  <div id="header-links">
+    <ul>
+      <li><a href="https://loriculus.org/blog/">Blog</a></li>
+      <li><a href="https://loriculus.org/research/">Research</a></li>
+    </ul>
+  </div>
+</header>
+
+<body>
+  <section class="section">
+    <div class="container">
+      
+
+<h1 class="title">How many ways can Tom get dressed?</h1>
+
+<p class=post-date>Dec 26 2026</p>
+
+
+  <h2>Table of contents</h2>
+  <ul>
+  
+    <li>
+      <a href="https://loriculus.org/blog/outfit-permutations/#introduction">Introduction</a>
+      
+    </li>
+  
+    <li>
+      <a href="https://loriculus.org/blog/outfit-permutations/#case-by-case-analysis">Case-by-case analysis</a>
+      
+    </li>
+  
+    <li>
+      <a href="https://loriculus.org/blog/outfit-permutations/#programmatic-verification">Programmatic verification</a>
+      
+    </li>
+  
+    <li>
+      <a href="https://loriculus.org/blog/outfit-permutations/#a-cleaner-approach">A cleaner approach</a>
+      
+    </li>
+  
+    <li>
+      <a href="https://loriculus.org/blog/outfit-permutations/#adding-another-constraint">Adding another constraint</a>
+      
+    </li>
+  
+  </ul>
+
+
+<h2 id="introduction">Introduction<a class="zola-anchor" href="#introduction" aria-label="Anchor link for: introduction">🔗</a></h2>
+<p>Every month the Canadian Mathematical Society publishes <a rel="external" href="https://cms.math.ca/publications/crux/">Crux Mathematicorum</a>, a collection of excellent math puzzles for secondary school and undergraduate students. In this post I'll discuss a fun problem from Vol. 52 No. 9 - <strong>MA392</strong>. You can read the issue online or download it <a rel="external" href="https://cms.math.ca/publications/crux/issue/?volume=52&amp;issue=9">here</a>. Here's the problem:</p>
+<div role="highlight">Every day Tom puts on his socks, shoes, shirt, and pants. Of course he has to put his left sock on before his left shoe, and his right sock before his right shoe. He also must put on his pants before he puts on either shoe. Otherwise he can put these six articles on in any order. In how many orders can he do this?</div>
+<p>Let's solve it.</p>
+<h2 id="case-by-case-analysis">Case-by-case analysis<a class="zola-anchor" href="#case-by-case-analysis" aria-label="Anchor link for: case-by-case-analysis">🔗</a></h2>
+<p>Right away you might notice that we can ignore the shirt to start with, because it's not part of any constraint. Any valid arrangement of socks, shoes and pants will have <script type="math/tex">6</script> "slots" into which the shirt can go. So we count the number of valid arrangements without the shirt, and then multiply by <script type="math/tex">6</script> to get our final answer.</p>
+<p>Next, let's ignore the pants for just a second. Two socks and two shoes make four objects total, so we have a total of <script type="math/tex">4! = 24</script> ways to arrange them. But since the left sock always precedes the left shoe, we should divide by <script type="math/tex">2</script>, otherwise we count each valid arrangement exactly twice instead of once. We should also do the same for the right shoe, and this yields <script type="math/tex">24 \div 4 = 6</script> ways to wear the two socks and two shoes.</p>
+<p>We can arrive at the same number in a different manner:</p>
+<ol>
+<li>Both socks first, then both shoes. There are <script type="math/tex">4</script> ways to do so, because we can permute the <script type="math/tex">2</script> shoes among themselves in <script type="math/tex">2!</script> ways, and the <script type="math/tex">2</script> socks among themselves in <script type="math/tex">2!</script> ways, which sums to <script type="math/tex">4</script>.</li>
+<li>One sock, then the shoe for that sock, then the other sock, then the shoe for that sock. There are only <script type="math/tex">2</script> ways to do so, because we can permute the <script type="math/tex">2</script> sock-shoe pairs among themselves in <script type="math/tex">2!</script> ways.</li>
+</ol>
+<p>As expected, these arrangements sum to <script type="math/tex">4 + 2 = 6</script>.</p>
+<p>Is there any advantage to counting in the second manner? Yes — the number of "slots" for the pants are different:</p>
+<ol>
+<li>Both socks first, then both shoes: there are <script type="math/tex">3</script> slots for the pants, since there are <script type="math/tex">2</script> items <em>before</em> the first shoe, and the pants can be inserted in any of the <script type="math/tex">2 + 1 = 3</script> slots created by those <script type="math/tex">2</script> items. There were <script type="math/tex">4</script> valid arrangements here, and when we add in the pants we must multiply by <script type="math/tex">3</script>, so we get <script type="math/tex">4 \times 3 = 12</script>.</li>
+<li>One sock, then the shoe for that sock, then the other sock, then the shoe for that sock. Here there are only <script type="math/tex">1 + 1 = 2</script> slots <em>before</em> the first shoe is worn. As above, there were <script type="math/tex">2</script> valid arrangements, and when we add in the pants we must multiply by <script type="math/tex">2</script>, the number of slots, and we get <script type="math/tex">2 \times 2  = 4</script>.</li>
+</ol>
+<p>Adding these up, we get <script type="math/tex">12 + 4 = 16</script>. And these <script type="math/tex">5</script> items create <script type="math/tex">5 + 1 = 6</script> slots, and so when we add in the shirt, we get <script type="math/tex">16 \times 6 = 96</script> arrangements, which is our answer!</p>
+<h2 id="programmatic-verification">Programmatic verification<a class="zola-anchor" href="#programmatic-verification" aria-label="Anchor link for: programmatic-verification">🔗</a></h2>
+<p>To double-check our answer, we can brute-force a solution to the puzzle. Here's some Python code to do so.</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="python"><span class="giallo-l"><span style="color: #928374;font-style: italic;"># Returns a list of all permutations of a string.</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">def</span><span style="color: #427B58;"> permutations</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">s</span><span style="color: #7C6F64;">:</span><span style="color: #B57614;"> str</span><span style="color: #7C6F64;">) -&gt;</span><span style="color: #427B58;"> list</span><span style="color: #7C6F64;">[</span><span style="color: #B57614;">str</span><span style="color: #7C6F64;">]:</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">    def</span><span style="color: #427B58;"> helper</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">ls</span><span style="color: #7C6F64;">:</span><span style="color: #427B58;"> list</span><span style="color: #7C6F64;">[</span><span style="color: #B57614;">str</span><span style="color: #7C6F64;">],</span><span style="color: #076678;"> idx</span><span style="color: #7C6F64;">:</span><span style="color: #B57614;"> int</span><span style="color: #7C6F64;">,</span><span style="color: #076678;"> acc</span><span style="color: #7C6F64;">:</span><span style="color: #427B58;"> list</span><span style="color: #7C6F64;">[</span><span style="color: #B57614;">str</span><span style="color: #7C6F64;">]):</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">        # Stopping condition.</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">        if</span><span> idx</span><span style="color: #427B58;"> ==</span><span style="color: #AF3A03;"> len</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">):</span></span>
+<span class="giallo-l"><span>            item</span><span style="color: #427B58;"> =</span><span style="color: #7C6F64;"> &#39;&#39;.</span><span style="color: #076678;">join</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span>            acc</span><span style="color: #7C6F64;">.</span><span style="color: #076678;">append</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">item</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">            return</span></span>
+<span class="giallo-l"><span>        </span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">        # Don&#39;t swap anything.</span></span>
+<span class="giallo-l"><span style="color: #076678;">        helper</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">,</span><span style="color: #504945;"> idx</span><span style="color: #427B58;">+</span><span style="color: #8F3F71;">1</span><span style="color: #7C6F64;">,</span><span style="color: #504945;"> acc</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span>        </span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">        # Swap the char at the current index with each char ahead of it, then</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">        # recurse.</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">        for</span><span> other_idx</span><span style="color: #9D0006;"> in</span><span style="color: #AF3A03;"> range</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">idx</span><span style="color: #427B58;">+</span><span style="color: #8F3F71;">1</span><span style="color: #7C6F64;">,</span><span style="color: #AF3A03;"> len</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">)):</span></span>
+<span class="giallo-l"><span>            ls</span><span style="color: #7C6F64;">[</span><span>other_idx</span><span style="color: #7C6F64;">],</span><span> ls</span><span style="color: #7C6F64;">[</span><span>idx</span><span style="color: #7C6F64;">]</span><span style="color: #427B58;"> =</span><span> ls</span><span style="color: #7C6F64;">[</span><span>idx</span><span style="color: #7C6F64;">],</span><span> ls</span><span style="color: #7C6F64;">[</span><span>other_idx</span><span style="color: #7C6F64;">]</span></span>
+<span class="giallo-l"><span style="color: #076678;">            helper</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">,</span><span style="color: #504945;"> idx</span><span style="color: #427B58;">+</span><span style="color: #8F3F71;">1</span><span style="color: #7C6F64;">,</span><span style="color: #504945;"> acc</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">            # Undo the swap for the next iteration.</span></span>
+<span class="giallo-l"><span>            ls</span><span style="color: #7C6F64;">[</span><span>other_idx</span><span style="color: #7C6F64;">],</span><span> ls</span><span style="color: #7C6F64;">[</span><span>idx</span><span style="color: #7C6F64;">]</span><span style="color: #427B58;"> =</span><span> ls</span><span style="color: #7C6F64;">[</span><span>idx</span><span style="color: #7C6F64;">],</span><span> ls</span><span style="color: #7C6F64;">[</span><span>other_idx</span><span style="color: #7C6F64;">]</span></span>
+<span class="giallo-l"><span>    acc</span><span style="color: #427B58;"> =</span><span style="color: #7C6F64;"> []</span></span>
+<span class="giallo-l"><span>    ls</span><span style="color: #427B58;"> =</span><span style="color: #B57614;"> list</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">s</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #076678;">    helper</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">ls</span><span style="color: #7C6F64;">,</span><span style="color: #8F3F71;"> 0</span><span style="color: #7C6F64;">,</span><span style="color: #504945;"> acc</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">    return</span><span> acc</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># A, B = left and right sock</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># C, D = left and right shoe</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># E = shirt</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># F = pant</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># A comes before C</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># B comes before D</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># F comes before C</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;"># F comes before D</span></span>
+<span class="giallo-l"><span>letters</span><span style="color: #427B58;"> =</span><span style="color: #7C6F64;"> &#39;</span><span style="color: #79740E;">ABCDEF</span><span style="color: #7C6F64;">&#39;</span></span>
+<span class="giallo-l"><span>result</span><span style="color: #427B58;"> =</span><span style="color: #8F3F71;"> 0</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">for</span><span> perm</span><span style="color: #9D0006;"> in</span><span style="color: #076678;"> permutations</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">letters</span><span style="color: #7C6F64;">):</span></span>
+<span class="giallo-l"><span>    pos_a</span><span style="color: #7C6F64;">,</span><span> pos_b</span><span style="color: #7C6F64;">,</span><span> pos_c</span><span style="color: #7C6F64;">,</span><span> pos_d</span><span style="color: #7C6F64;">,</span><span> pos_f</span><span style="color: #427B58;"> =</span><span style="color: #7C6F64;"> [</span><span>perm</span><span style="color: #7C6F64;">.</span><span style="color: #076678;">find</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">char</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;"> for</span><span> char</span><span style="color: #9D0006;"> in</span><span style="color: #7C6F64;"> &#39;</span><span style="color: #79740E;">ABCDF</span><span style="color: #7C6F64;">&#39;]</span></span>
+<span class="giallo-l"><span style="color: #928374;font-style: italic;">    # Only count valid permutations.</span></span>
+<span class="giallo-l"><span>    result</span><span style="color: #427B58;"> +=</span><span> pos_a</span><span style="color: #427B58;"> &lt;</span><span> pos_c</span><span style="color: #9D0006;"> and</span><span> pos_b</span><span style="color: #427B58;"> &lt;</span><span> pos_d</span><span style="color: #9D0006;"> and</span><span> pos_f</span><span style="color: #427B58;"> &lt;</span><span> pos_c</span><span style="color: #9D0006;"> and</span><span> pos_f</span><span style="color: #427B58;"> &lt;</span><span> pos_d</span></span>
+<span class="giallo-l"><span style="color: #AF3A03;">print</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">result</span><span style="color: #7C6F64;">)</span></span></code></pre>
+<p>Running this we get <script type="math/tex">96</script>, as expected.</p>
+<p>To be more efficient with our search, we can use backtracking. Prolog is a natural choice here, because it has backtracking built in:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="prolog"><span class="giallo-l"><span>:-</span><span style="color: #AF3A03;"> use_module</span><span>(library(</span><span style="color: #8F3F71;">clpfd</span><span>))</span><span style="color: #9D0006;">.</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #B57614;">valid_outfit</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">Vars</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;"> :-</span></span>
+<span class="giallo-l"><span style="color: #076678;">    Vars</span><span style="color: #427B58;"> =</span><span> [</span><span style="color: #076678;">Shirt</span><span>,</span><span style="color: #076678;"> Pants</span><span>,</span><span style="color: #076678;"> LeftSock</span><span>,</span><span style="color: #076678;"> RightSock</span><span>,</span><span style="color: #076678;"> LeftShoe</span><span>,</span><span style="color: #076678;"> RightShoe</span><span>],</span></span>
+<span class="giallo-l"><span style="color: #076678;">    Vars</span><span style="color: #8F3F71;"> ins 1</span><span style="color: #9D0006;">.</span><span>.6,</span></span>
+<span class="giallo-l"><span style="color: #B57614;">    all_distinct</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">Vars</span><span>),</span></span>
+<span class="giallo-l"><span style="color: #076678;">    Pants</span><span> #&lt; </span><span style="color: #076678;">LeftShoe</span><span>,</span></span>
+<span class="giallo-l"><span style="color: #076678;">    Pants</span><span> #&lt; </span><span style="color: #076678;">RightShoe</span><span>,</span></span>
+<span class="giallo-l"><span style="color: #076678;">    LeftSock</span><span> #&lt; </span><span style="color: #076678;">LeftShoe</span><span>,</span></span>
+<span class="giallo-l"><span style="color: #076678;">    RightSock</span><span> #&lt; </span><span style="color: #076678;">RightShoe</span><span>,</span></span>
+<span class="giallo-l"><span>    label(</span><span style="color: #076678;">Vars</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;">.</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #B57614;">count_solutions</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">Count</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;"> :-</span></span>
+<span class="giallo-l"><span>    aggregate_all(</span><span style="color: #8F3F71;">count</span><span>, valid_outfit(</span><span style="color: #076678;">_</span><span>),</span><span style="color: #076678;"> Count</span><span>)</span><span style="color: #9D0006;">.</span></span></code></pre>
+<p>(The <code>clpfd</code> library gives us the useful predicates <a rel="external" href="https://www.swi-prolog.org/pldoc/doc_for?object=(ins)/2"><code>ins/2</code></a>, <a rel="external" href="https://www.swi-prolog.org/pldoc/doc_for?object=all_distinct/1"><code>all_distinct/1</code></a> and <a rel="external" href="https://www.swi-prolog.org/search?for=label%2F1"><code>label/1</code></a>.)</p>
+<p>I saved this to a script and opened it in SWI-Prolog, and ran</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="prolog"><span class="giallo-l"><span>?- count_solutions(N).</span></span>
+<span class="giallo-l"><span style="color: #B57614;">N</span><span> = </span><span style="color: #8F3F71;">96</span></span></code></pre>
+<p>...and got back 96, as expected.</p>
+<h2 id="a-cleaner-approach">A cleaner approach<a class="zola-anchor" href="#a-cleaner-approach" aria-label="Anchor link for: a-cleaner-approach">🔗</a></h2>
+<p>I discussed this problem with a friend and they solved it as I did, via case-by-case analysis. Wondering whether a direct solution existed, they fed the problem to Gemini and got back this elegant solution: <script type="math/tex">1 \times 2 \times 2 \times 4 \times 6 = 96</script>.</p>
+<p>First, some terminology. Let's use <script type="math/tex">H_L</script> to denote the left shoe, and <script type="math/tex">S_L</script> to denote the left sock. For the right shoe and sock, we use the subscript <script type="math/tex">R</script>. For the pants, we say <script type="math/tex">P</script>.</p>
+<p>The idea is to place the pants, and then place the most constraining items (the shoes), and then handle the socks and the shirt.</p>
+<p>First, there's <script type="math/tex">1</script> slot for the pants. Then there are <script type="math/tex">2! = 2</script> ways to place the shoes. So we're at <script type="math/tex">1 \times 2</script> ways so far.</p>
+<p>Now for the socks. The clever idea now is to <strong>first place the sock that matches the first shoe</strong>. Without loss of generality, say that after we placed the pants <script type="math/tex">P</script>, the <em>left</em> shoe <script type="math/tex">H_L</script> was worn first, so we have <script type="math/tex">P H_L H_R</script>. Now we count the number of ways to place the <em>left</em> sock. It's <script type="math/tex">2</script>, because the left sock <script type="math/tex">S_L</script> either goes before the pants (<script type="math/tex">S_L P H_L H_R</script>) or between the pants and the left shoe (<script type="math/tex">P S_L H_L H_R</script>). And so we're now at <script type="math/tex">1 \times 2 \times 2</script> ways.</p>
+<p>Now, for the <em>other</em> sock (in this case, the <em>right</em> sock), there are <script type="math/tex">4</script> possible locations. Either we had <script type="math/tex">P S_L H_L H_R</script> or we had <script type="math/tex">S_L P H_L H_R</script>. In both cases there are <script type="math/tex">4</script> slots to place the second (right) sock. Any slot to the left of <script type="math/tex">H_R</script> will do. The same logic can be applied if the right shoe <script type="math/tex">H_R</script> was worn first. In that case, we'd either have <script type="math/tex">P S_R H_R H_L</script> or <script type="math/tex">S_R P H_R H_L</script>, and in both cases there would be <script type="math/tex">4</script> slots for the left sock <script type="math/tex">S_L</script>. Any slot to the left of <script type="math/tex">H_L</script> would do.</p>
+<p>Whichever shoe was worn first, there will be three items preceding the second shoe, and so there will be <script type="math/tex">4</script> slots to place the second sock. This is a beautiful idea: <strong>the number of slots for the second sock do not depend on where the first shoe and first sock were placed</strong>!</p>
+<p>We're at <script type="math/tex">1 \times 2 \times 2 \times 4 = 16</script> so far.</p>
+<p>Finally, we have <script type="math/tex">6</script> slots for our shirt, and so we get <script type="math/tex">16 \times 6 = 96</script>, as before.</p>
+<h2 id="adding-another-constraint">Adding another constraint<a class="zola-anchor" href="#adding-another-constraint" aria-label="Anchor link for: adding-another-constraint">🔗</a></h2>
+<p>At this point I wondered what the answer would be if we added another constraint. What if Tom prefers to wear his left sock before his right sock? The other constraints are unchanged.</p>
+<p>I came up with a solution using case-by-case analysis, as before. First place <script type="math/tex">S_L</script> and then <script type="math/tex">S_R</script>. There's only one way to do so. Now place <script type="math/tex">H_L</script>, <script type="math/tex">H_R</script> and <script type="math/tex">P</script>, in that order. We have two choices for  where to place <script type="math/tex">H_L</script>:</p>
+<ul>
+<li><script type="math/tex">S_L H_L S_R</script>, which forces <script type="math/tex">H_R</script> to be at the very end, giving us <script type="math/tex">S_L H_L S_R H_R</script>. This leaves <script type="math/tex">2</script> slots for <script type="math/tex">P</script>.</li>
+<li><script type="math/tex">S_L S_R H_L</script>. There are now <script type="math/tex">2</script> slots for <script type="math/tex">H_R</script> (right before <script type="math/tex">H_L</script>, or right after it), and once it's placed, there are <script type="math/tex">3</script> slots for <script type="math/tex">P</script>: right after the two socks, or between the two socks, or before the two socks. So this case yields <script type="math/tex">2 \times 3 = 6</script> orders.</li>
+</ul>
+<p>Adding in the shirt, we have a total of <script type="math/tex">1 \times (2 + 6) \times 6 = 48</script> ways. We can verify this by adding two new predicates to our earlier Prolog program:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="prolog"><span class="giallo-l"><span style="color: #928374;font-style: italic;">% ...older code unchanged... %</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #B57614;">valid_outfit2</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">Vars</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;"> :-</span></span>
+<span class="giallo-l"><span style="color: #076678;">    Vars</span><span style="color: #427B58;"> =</span><span> [</span><span style="color: #076678;">Shirt</span><span>,</span><span style="color: #076678;"> Pants</span><span>,</span><span style="color: #076678;"> LeftSock</span><span>,</span><span style="color: #076678;"> RightSock</span><span>,</span><span style="color: #076678;"> LeftShoe</span><span>,</span><span style="color: #076678;"> RightShoe</span><span>],</span></span>
+<span class="giallo-l"><span>    valid_outfit(</span><span style="color: #076678;">Vars</span><span>),</span><span style="color: #928374;font-style: italic;">     % The old rules must hold...</span></span>
+<span class="giallo-l"><span style="color: #076678;">    LeftSock</span><span> #</span><span style="color: #427B58;">&lt;</span><span style="color: #076678;"> RightSock</span><span>,</span><span style="color: #928374;font-style: italic;">  % ...and the left sock must go first.</span></span>
+<span class="giallo-l"><span>    label(</span><span style="color: #076678;">Vars</span><span>)</span><span style="color: #9D0006;">.</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #B57614;">count_solutions2</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">Count</span><span style="color: #7C6F64;">)</span><span style="color: #9D0006;"> :-</span></span>
+<span class="giallo-l"><span>    aggregate_all(</span><span style="color: #8F3F71;">count</span><span>, valid_outfit2(</span><span style="color: #076678;">_</span><span>),</span><span style="color: #076678;"> Count</span><span>)</span><span style="color: #9D0006;">.</span></span></code></pre>
+<p>Running it, we get:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="prolog"><span class="giallo-l"><span>?- count_solutions2(N).</span></span>
+<span class="giallo-l"><span style="color: #B57614;">N</span><span> = </span><span style="color: #8F3F71;">48</span></span></code></pre>
+
+<div id="link-to-top"><a href="#">Back to the top</a></div>
+
+
+    </div>
+  </section>
+</body>
+
+</html>

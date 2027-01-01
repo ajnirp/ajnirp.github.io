@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  
+  
+    
+  
+
+  <title>Leetcode 3842: Toggle Light Bulbs | Loriculus</title>
+
+  <meta name="description" content="Posts about software, math, and wildlife by Rohan Prinja.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Rohan Prinja">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+   <!-- Open Graph (Used by WhatsApp, iMessage, Slack, LinkedIn, Facebook) -->
+  <meta property="og:title" content="Leetcode 3842: Toggle Light Bulbs | Loriculus">
+  <meta property="og:description" content="Posts about software, math, and wildlife by Rohan Prinja." />
+  <meta property="og:image" content="https://loriculus.org/favicon.png" />
+  <meta property="og:image:width" content="128" />
+  <meta property="og:image:height" content="128" />
+  <meta property="og:url" content="https://loriculus.org" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Loriculus" />
+  
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400" rel="stylesheet">
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/katex.min.css" integrity="sha384-9eLZqc9ds8eNjO3TmqPeYcDj8n+Qfa4nuSiGYa6DjLNcv9BtN69ZIulL9+8CqC9Y" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/katex.min.js" integrity="sha384-K3vbOmF2BtaVai+Qk37uypf7VrgBubhQreNQe9aGsz9lB63dIFiQVlJbr92dw2Lx" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.0/dist/contrib/mathtex-script-type.min.js" integrity="sha384-zWYbd0NBwgTsgIdFKVprSfTh1mbMPe5Hz1X3yY4Sd1h/K1cQoUe36OGwAGz/PcDy" crossorigin="anonymous"></script>
+      
+    
+  
+
+  <link rel="stylesheet" type="text/css" href="/main.css">
+</head>
+
+ <header id="header">
+  <div id="home"><a href="/">Home</a></div>
+  <div id="header-links">
+    <ul>
+      <li><a href="https://loriculus.org/blog/">Blog</a></li>
+      <li><a href="https://loriculus.org/research/">Research</a></li>
+    </ul>
+  </div>
+</header>
+
+<body>
+  <section class="section">
+    <div class="container">
+      
+
+<h1 class="title">Leetcode 3842: Toggle Light Bulbs</h1>
+
+<p class=post-date>Dec 28 2026</p>
+
+
+
+<p>Let's solve an easy Leetcode question, <a rel="external" href="https://leetcode.com/problems/toggle-light-bulbs/">#3842</a>. First, in Python:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="python"><span class="giallo-l"><span style="color: #9D0006;">class</span><span style="color: #B57614;"> Solution</span><span style="color: #7C6F64;">:</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">    def</span><span style="color: #427B58;"> toggleLightBulbs</span><span style="color: #7C6F64;">(</span><span style="color: #076678;">self</span><span style="color: #7C6F64;">,</span><span style="color: #076678;"> bulbs</span><span style="color: #7C6F64;">:</span><span style="color: #427B58;"> list</span><span style="color: #7C6F64;">[</span><span style="color: #B57614;">int</span><span style="color: #7C6F64;">]) -&gt;</span><span style="color: #427B58;"> list</span><span style="color: #7C6F64;">[</span><span style="color: #B57614;">int</span><span style="color: #7C6F64;">]:</span></span>
+<span class="giallo-l"><span>        on</span><span style="color: #427B58;"> =</span><span style="color: #B57614;"> set</span><span style="color: #7C6F64;">()</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">        for</span><span> bulb</span><span style="color: #9D0006;"> in</span><span> bulbs</span><span style="color: #7C6F64;">:</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">            if</span><span> bulb</span><span style="color: #9D0006;"> in</span><span> on</span><span style="color: #7C6F64;">:</span></span>
+<span class="giallo-l"><span>                on</span><span style="color: #7C6F64;">.</span><span style="color: #076678;">remove</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">bulb</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">            else</span><span style="color: #7C6F64;">:</span></span>
+<span class="giallo-l"><span>                on</span><span style="color: #7C6F64;">.</span><span style="color: #076678;">add</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">bulb</span><span style="color: #7C6F64;">)</span></span>
+<span class="giallo-l"><span style="color: #9D0006;">        return</span><span style="color: #B57614;"> list</span><span style="color: #7C6F64;">(</span><span style="color: #AF3A03;">sorted</span><span style="color: #7C6F64;">(</span><span style="color: #504945;">on</span><span style="color: #7C6F64;">))</span></span></code></pre>
+<p>And then in APL:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #7C6F64;">{</span><span style="color: #427B58;">⊂⍤⍋⍛⌷ ∊ ⍴/</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span></span></code></pre>
+<p>Let's go through the APL solution step-by-step. The idea is to return a sorted array of elements with odd parity. Our function expects vectors or scalars as input.</p>
+<p>First, apply <code>,</code> so that we vectorize scalar inputs like <code>100</code>.</p>
+<p>Make a <code>k</code> by <code>2</code> table, where <code>k</code> is the number of unique elements. The unique elements are in the right column, and the parity of their frequency is in the left column.</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #7C6F64;">{{</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span></span></code></pre>
+<p>Replicate along the rows of this <code>k</code> by <code>2</code> table. The left column is boolean, so we get an array of arrays. The rows with <code>0</code> in the left column yield empty arrays, and the rows with <code>1</code> in the right column yield vectors (1-element arrays). Each one of those 1-element arrays is an index that has been toggled an odd number of times, meaning it's on when the dust has settled.</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #427B58;">⍴/</span><span style="color: #7C6F64;"> {{</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span></span></code></pre>
+<p>Enlist (<code>∊</code>) and then sort (using the idiom <code>⊂⍤⍋⍛⌷</code>), and we're done. Shout-out to <a rel="external" href="https://aplcart.info/">APLCart</a> for providing the sort idiom. The idea behind that idiom is to enclose the grade (<code>⊂⍤⍋</code>) and then use <em>that</em> as indices into the original array (<code>(⊂⍤⍋))⍵)⌷⍵</code>, or just <code>(⊂⍤⍋)⍛⍵</code>), thanks to the "behind" operator <code>⍛</code>.</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #7C6F64;">{</span><span style="color: #427B58;">⊂⍤⍋⍛⌷ ∊ ⍴/</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span></span></code></pre>
+<p>And now let's run it on an example input <code>10 30 20 10</code>. We expect the result to be <code>20 30</code>, because <code>10</code> was toggled twice.</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #7C6F64;">      ]</span><span style="color: #B57614;">box</span><span style="color: #076678;"> on</span><span style="color: #7C6F64;"> -</span><span style="color: #B57614;">style</span><span style="color: #7C6F64;">=</span><span style="color: #076678;">max</span></span>
+<span class="giallo-l"><span style="color: #076678;">Was OFF</span></span>
+<span class="giallo-l"><span style="color: #7C6F64;">      {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;"> 10 30 20 10</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>───┐</span></span>
+<span class="giallo-l"><span style="color: #427B58;">↓</span><span style="color: #8F3F71;">0 10</span><span>│</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">1 30</span><span>│</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">1 20</span><span>│</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">~</span><span>───┘</span></span>
+<span class="giallo-l"><span style="color: #427B58;">      ⍴/</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;"> 10 30 20 10</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>──────────────┐</span></span>
+<span class="giallo-l"><span>│ ┌</span><span style="color: #427B58;">⊖</span><span>┐ ┌</span><span style="color: #9D0006;">→</span><span>─┐ ┌</span><span style="color: #9D0006;">→</span><span>─┐ │</span></span>
+<span class="giallo-l"><span>│ │</span><span style="color: #8F3F71;">0</span><span>│ │</span><span style="color: #8F3F71;">30</span><span>│ │</span><span style="color: #8F3F71;">20</span><span>│ │</span></span>
+<span class="giallo-l"><span>│ └</span><span style="color: #427B58;">~</span><span>┘ └</span><span style="color: #427B58;">~</span><span>─┘ └</span><span style="color: #427B58;">~</span><span>─┘ │</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">∊</span><span>──────────────┘</span></span>
+<span class="giallo-l"><span style="color: #427B58;">      ∊ ⍴/</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;"> 10 30 20 10</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>────┐</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">30 20</span><span>│</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">~</span><span>────┘</span></span>
+<span class="giallo-l"><span style="color: #427B58;">      ⊂⍤⍋⍛⌷ ∊ ⍴/</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;"> 10 30 20 10</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>────┐</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">20 30</span><span>│</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">~</span><span>────┘</span></span></code></pre>
+<p>It works for scalars as well:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #427B58;">      ⊂⍤⍋⍛⌷∊⍴/</span><span style="color: #7C6F64;">{</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">,⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸,</span><span style="color: #8F3F71;"> 42</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>─┐</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">42</span><span>│</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">~</span><span>─┘</span></span></code></pre>
+<p>We can also shave off a character by observing that we could perform the replication inside the function operand of <code>⌸</code>:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #7C6F64;">{</span><span style="color: #427B58;">⊂⍤⍋⍛⌷ ∊</span><span style="color: #7C6F64;"> {</span><span style="color: #427B58;">⊂</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">⍴⍨</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span></span></code></pre>
+<p>Note that we then need to perform an additional enclose <code>⊂</code> inside the operand so as to ensure we don't accidentally pad with the prototype <code>0</code>:</p>
+<pre class="giallo" style="color: #3C3836; background-color: #FBF1C7;"><code data-lang="apl"><span class="giallo-l"><span style="color: #427B58;">      ∊</span><span style="color: #7C6F64;"> {</span><span style="color: #8F3F71;">⍺</span><span style="color: #427B58;">⍴⍨</span><span style="color: #8F3F71;">1</span><span style="color: #427B58;">≡</span><span style="color: #8F3F71;">2</span><span style="color: #427B58;">|≢</span><span style="color: #8F3F71;">⍵</span><span style="color: #7C6F64;">}</span><span style="color: #427B58;">⌸</span><span style="color: #8F3F71;"> 10 30 20 10</span></span>
+<span class="giallo-l"><span>┌</span><span style="color: #9D0006;">→</span><span>──────┐</span></span>
+<span class="giallo-l"><span>│</span><span style="color: #8F3F71;">0 30 20</span><span>│</span></span>
+<span class="giallo-l"><span>└</span><span style="color: #427B58;">~</span><span>──────┘</span></span></code></pre>
+<p>Notice how the empty first array was padded with a <code>0</code>, which we don't want in our final result.</p>
+
+
+<div id="link-to-top"><a href="#">Back to the top</a></div>
+
+
+    </div>
+  </section>
+</body>
+
+</html>

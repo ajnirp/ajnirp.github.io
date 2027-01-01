@@ -33,13 +33,13 @@ Make a `k` by `2` table, where `k` is the number of unique elements. The unique 
 {{⍺,⍨2|≢⍵}⌸,⍵}
 ```
 
-Replicate along the rows of this `k` by `2` table. The left column is boolean, so we get an array of arrays. The rows with `0` in the left column yield empty arrays, and the rows with `1` in the right column yield vectors (1-element arrays).
+Replicate along the rows of this `k` by `2` table. The left column is boolean, so we get an array of arrays. The rows with `0` in the left column yield empty arrays, and the rows with `1` in the right column yield vectors (1-element arrays). Each one of those 1-element arrays is an index that has been toggled an odd number of times, meaning it's on when the dust has settled.
 
 ```apl
 ⍴/ {{⍺,⍨2|≢⍵}⌸,⍵}
 ```
 
-Enlist (`∊`) and then sort (using the idiom `⊂⍤⍋⍛⌷`), and we're done. Shout-out to [APLCart](https://aplcart.info/) for providing the sort idiom. The idea is to enclose the grade (`⊂⍤⍋`) and then use that as indices into the original array (`(⊂⍤⍋))⍵)⌷⍵`, or just `(⊂⍤⍋)⍵`).
+Enlist (`∊`) and then sort (using the idiom `⊂⍤⍋⍛⌷`), and we're done. Shout-out to [APLCart](https://aplcart.info/) for providing the sort idiom. The idea behind that idiom is to enclose the grade (`⊂⍤⍋`) and then use _that_ as indices into the original array (`(⊂⍤⍋))⍵)⌷⍵`, or just `(⊂⍤⍋)⍛⍵`), thanks to the "behind" operator `⍛`.
 
 ```apl
 {⊂⍤⍋⍛⌷ ∊ ⍴/ {⍺,⍨2|≢⍵}⌸,⍵}

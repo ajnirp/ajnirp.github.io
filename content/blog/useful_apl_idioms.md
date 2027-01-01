@@ -82,6 +82,14 @@ Obtain a vector of names representing all the functions available to us in the c
 ⎕A⎕NL¯3
 ```
 
+## Running APL scripts
+
+On Windows, create a `.apls` file. Ensure the last line is blank, and then run
+
+```shell
+cmd /c my_script.apls
+```
+
 ## Miscellaneous array operations
 
 Turn a scalar into an array. Quite useful in situations like dealing with single-character strings, which APL treats as scalars.

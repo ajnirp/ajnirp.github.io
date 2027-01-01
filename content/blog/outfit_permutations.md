@@ -131,7 +131,7 @@ Finally, we have {{ katex(body="6") }} slots for our shirt, and so we get {{ kat
 
 ## Adding another constraint
 
-At this point I wondered what the answer would be if we added another constraint. What if Tom prefers to wear his left sock before his right sock? The other constraints remain unchanged.
+At this point I wondered what the answer would be if we added another constraint. What if Tom prefers to wear his left sock before his right sock? The other constraints are unchanged.
 
 I came up with a solution using case-by-case analysis, as before. First place {{ katex(body="S_L") }} and then {{ katex(body="S_R") }}. There's only one way to do so. Now place {{ katex(body="H_L") }}, {{ katex(body="H_R") }} and {{ katex(body="P") }}, in that order. We have two choices for  where to place {{ katex(body="H_L") }}:
 
